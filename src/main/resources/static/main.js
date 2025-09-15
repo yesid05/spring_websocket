@@ -2,6 +2,7 @@ const webSocket = new WebSocket('ws://localhost:8080/websocket')
 
 const txtName = document.querySelector('#txtName');
 const lblName = document.querySelector('#lblName');
+const lblList = document.querySelector('#lblList');
 const btnGreet = document.querySelector('#btnGreet');
 const btnDisconnect = document.querySelector('#btnDisconnect');
 
@@ -10,6 +11,7 @@ webSocket.addEventListener('open', (event) => {
 });
 
 webSocket.addEventListener('message',(event) => {
+    
     lblName.textContent = event.data;
 });
 
